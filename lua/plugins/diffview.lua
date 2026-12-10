@@ -95,7 +95,7 @@ return {
         },
         { "n", "A", function() require("diffview.actions").stage_all() end, { desc = "Git: stage all files" } },
         { "n", "U", function() require("diffview.actions").unstage_all() end, { desc = "Git: unstage all files" } },
-        { "n", "r", function() require("diffview.actions").restore_entry() end, { desc = "Git: discard changes to file" } },
+        { "n", "d", function() require("diffview.actions").restore_entry() end, { desc = "Git: discard changes to file" } },
         { "n", "g?", function() require("diffview.actions").help("file_panel")() end, { desc = "Git: show keymap help" } },
         { "n", "t", function() require("diffview.actions").goto_file_tab() end, { desc = "Git: open file in previous tab" } },
       },
