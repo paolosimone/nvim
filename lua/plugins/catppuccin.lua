@@ -8,6 +8,9 @@ return {
     custom_highlights = function(colors)
       return {
         Visual = { bg = colors.surface1, style = {} },
+        -- Native multicursor extra cursors default to CurSearch, which blends into search highlights
+        -- (e.g. after "*"); use a dedicated color so the cursors stay visible
+        MCursor = { fg = colors.base, bg = colors.mauve },
       }
     end,
   },
