@@ -29,7 +29,18 @@ return {
 
     -- Words
     { "<leader>fg", function() require("telescope.builtin").live_grep() end, desc = "Find: grep in project" },
-    { "<leader>fw", function() require("telescope.builtin").grep_string() end, mode = { "n", "v" }, desc = "Find: grep word under cursor / selection" },
+    { "<leader>fw", function() require("telescope.builtin").grep_string() end, desc = "Find: grep word under cursor" },
+    {
+      "<leader>fw",
+      function()
+        -- Grab the whole visual selection (still active here) and search it literally,
+        -- instead of grep_string's own selection handling, which only matched part of it.
+        local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() })
+        require("telescope.builtin").grep_string({ search = table.concat(lines, "\n") })
+      end,
+      mode = "v",
+      desc = "Find: grep visual selection",
+    },
     { "<leader>/", function() require("telescope.builtin").current_buffer_fuzzy_find() end, desc = "Find: fuzzy in current buffer" },
 
     -- Others
