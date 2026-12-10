@@ -14,7 +14,7 @@ lazy.nvim bootstraps itself and installs the plugins on first launch.
 ## Structure
 
 - `init.lua` – entry point: loads keymaps, options, then lazy.nvim
-- `lua/config/` – `keymaps.lua`, `options.lua`, `lazy.lua` (plugin manager bootstrap)
+- `lua/config/` – `keymaps.lua` (loads `keymaps/*.lua`), `options.lua`, `lazy.lua` (plugin manager bootstrap)
 - `lua/plugins/` – one spec file per plugin, auto-imported by lazy.nvim
 - `lazy-lock.json` – pinned plugin versions
 
