@@ -90,6 +90,15 @@ vim.keymap.set({ 'n', 'x' }, '<leader>y', function()
   vim.notify('Copied ' .. ref)
 end, { desc = 'File: copy relative path and line(s)' })
 
+-- Yank the whole buffer into the system clipboard (and default register), cursor stays put
+vim.keymap.set('n', '<leader>Y', function()
+  local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+  local text = table.concat(lines, '\n') .. '\n'
+  vim.fn.setreg('+', text, 'V')
+  vim.fn.setreg('"', text, 'V')
+  vim.notify('Yanked ' .. #lines .. ' lines')
+end, { desc = 'Edit: yank whole buffer' })
+
 -- Terminal
 vim.keymap.set('n', '<leader>;', ':botright split | terminal<CR>', { desc = 'Terminal: open at bottom' })
 vim.keymap.set('n', '<leader>:', ':tab terminal<CR>', { desc = 'Terminal: open in new tab' })
