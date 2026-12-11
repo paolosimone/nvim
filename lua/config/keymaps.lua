@@ -5,6 +5,7 @@ require("config.keymaps.window")
 require("config.keymaps.tab")
 require("config.keymaps.navigation")
 require("config.keymaps.edit")
+require("config.keymaps.repeat") -- before multicursor, which uses it
 require("config.keymaps.multicursor")
 require("config.keymaps.terminal")
 require("config.keymaps.diff")

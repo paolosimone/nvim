@@ -20,8 +20,10 @@ local function add_cursor_on_match(search_key)
     vim.cmd.nohlsearch()
   end
 end
-vim.keymap.set('n', '<M-c>', add_cursor_on_match('*'), { desc = 'Edit: add cursor on next match' })
-vim.keymap.set('n', '<M-S-c>', add_cursor_on_match('#'), { desc = 'Edit: add cursor on previous match' })
+-- Registered as a pair so n / N keep adding cursors on the following matches (see keymaps/repeat.lua)
+require('config.keymaps.repeat').pair(
+  { '<leader>cn', add_cursor_on_match('*'), 'Edit: add cursor on next match' },
+  { '<leader>cN', add_cursor_on_match('#'), 'Edit: add cursor on previous match' })
 
 -- Add cursors on every match of the word (zq* = place a cursor at each "*" match)
 vim.keymap.set('n', '<leader>cw', function()
@@ -38,5 +40,7 @@ vim.keymap.set('x', '<leader>cc', 'Q', { desc = 'Edit: toggle cursor' })
 vim.keymap.set('n', '<leader>cf', 'q=', { desc = 'Edit: toggle cursors follow motions' })
 
 -- Rotate through cursors: drop a cursor where the primary is (so it is not lost), then jump to the next/previous
-vim.keymap.set('n', '<leader>cl', ']C', { desc = 'Edit: next cursor' })
-vim.keymap.set('n', '<leader>ch', '[C', { desc = 'Edit: previous cursor' })
+-- Registered as a pair so n / N repeat the rotation (see keymaps/repeat.lua)
+require('config.keymaps.repeat').pair(
+  { '<leader>cl', ']C', 'Edit: next cursor' },
+  { '<leader>ch', '[C', 'Edit: previous cursor' })

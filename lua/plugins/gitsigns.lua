@@ -14,12 +14,20 @@ return {
       end
 
       -- Hunk navigation (falls back to native diff motions in diff mode)
-      map("n", "<leader>gn", function()
-        if vim.wo.diff then vim.cmd.normal({ "]c", bang = true }) else gs.nav_hunk("next") end
-      end, "Git: next hunk")
-      map("n", "<leader>gN", function()
-        if vim.wo.diff then vim.cmd.normal({ "[c", bang = true }) else gs.nav_hunk("prev") end
-      end, "Git: previous hunk")
+      -- Registered as a pair so n / N repeat the navigation (see config/keymaps/repeat.lua)
+      require("config.keymaps.repeat").pair({
+        "<leader>gn",
+        function()
+          if vim.wo.diff then vim.cmd.normal({ "]c", bang = true }) else gs.nav_hunk("next") end
+        end,
+        "Git: next hunk",
+      }, {
+        "<leader>gN",
+        function()
+          if vim.wo.diff then vim.cmd.normal({ "[c", bang = true }) else gs.nav_hunk("prev") end
+        end,
+        "Git: previous hunk",
+      }, { buffer = bufnr })
 
       -- Hunk actions
       map("n", "<leader>ga", gs.stage_hunk, "Git: stage/unstage hunk")
