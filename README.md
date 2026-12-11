@@ -32,6 +32,7 @@ lazy.nvim bootstraps itself and installs the plugins on first launch.
 | [lspconfig](https://github.com/neovim/nvim-lspconfig)               | Language server configuration            |
 | [lualine](https://github.com/nvim-lualine/lualine.nvim)             | Statusline and tab line (tab pages)      |
 | [markdown-preview](https://github.com/iamcco/markdown-preview.nvim) | Live markdown preview in a browser       |
+| [noice](https://github.com/folke/noice.nvim)                        | Better UI for messages, cmdline, popups  |
 | [mason](https://github.com/mason-org/mason.nvim)                    | Install and manage LSP servers and tools |
 | [neo-tree](https://github.com/nvim-neo-tree/neo-tree.nvim)          | File explorer sidebar                    |
 | [quicker](https://github.com/stevearc/quicker.nvim)                 | Editable quickfix (find & replace)       |

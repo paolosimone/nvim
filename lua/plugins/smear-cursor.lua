@@ -2,5 +2,9 @@
 return {
   "sphamba/smear-cursor.nvim",
   event = "VeryLazy", -- no need to load before the UI is up
-  opts = {}, -- defaults are fine; see the plugin README to tune the animation
+  opts = {
+    min_horizontal_distance_smear = 2,
+    min_vertical_distance_smear = 2,
+    smear_insert_mode = false,
+  },
 }
