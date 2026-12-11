@@ -55,6 +55,9 @@ end
 -- Appearance
 vim.opt.number = true
 vim.opt.wrap = false
+vim.opt.signcolumn = "yes" -- Always show the sign gutter, so text doesn't shift when git signs/diagnostics appear
+vim.opt.scrolloff = 8 -- Keep at least 8 lines of context above/below the cursor
+vim.opt.fillchars:append({ eob = " " }) -- Hide the "~" on empty lines after the end of the buffer
 vim.opt.laststatus = 3 -- One global statusline 
 vim.o.winborder = "rounded" -- Options: "single", "double", "rounded", "solid", "shadow"
 
