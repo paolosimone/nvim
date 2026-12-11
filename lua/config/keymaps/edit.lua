@@ -4,6 +4,10 @@ vim.keymap.set({'n', 'v'}, '_', 'J', { desc = 'Edit: join lines' })
 vim.keymap.set('n', '<M-/>', 'gcc', { remap = true, desc = 'Edit: toggle comment line' })
 vim.keymap.set('v', '<M-/>', 'gc', { remap = true, desc = 'Edit: toggle comment selection' })
 
+-- Visual block selection on <M-v> (in visual mode it switches to/from blockwise)
+vim.keymap.set({ 'n', 'x' }, '<M-v>', '<C-v>', { desc = 'Edit: visual block selection' })
+vim.keymap.set({ 'n', 'x' }, '<C-v>', '<Nop>') -- free the default binding (<M-v> is non-recursive, so unaffected)
+
 vim.keymap.set("x", "p", "P") -- Yank in visual selection without replacing the registry
 
 -- Copy "relative/path:line" (or "path:start-end" for a visual selection) to the clipboard
