@@ -5,10 +5,8 @@ vim.keymap.set('n', '<M-k>', '<C-w>k', { silent = true })
 vim.keymap.set('n', '<M-l>', '<C-w>l', { silent = true })
 
 vim.keymap.set('n', '<M-s>', ':write<CR>')
-vim.keymap.set('n', '<C-S-s>', ':wa<CR>')
-vim.keymap.set('n', '<M-w>', '<Nop>', { remap = false }) -- clear default window navigation bindings
-vim.keymap.set('n', '<M-w>', ':quit<CR>')
-vim.keymap.set('n', '<M-S-w>', ':only<CR>')
+vim.keymap.set('n', '<M-S-s>', ':wa<CR>')
+vim.keymap.set('n', '<M-q>', ':quit<CR>')
 
 vim.keymap.set('n', '<leader>S', ':split<CR>')
 vim.keymap.set('n', '<leader>s', ':vsplit<CR>')
