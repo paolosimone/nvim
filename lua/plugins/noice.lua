@@ -68,6 +68,16 @@ return {
   keys = {
     { "<leader>fn", noice_history, desc = "Find: notifications history" },
   },
+  config = function(_, opts)
+    require("noice").setup(opts)
+    -- Noice drops a message identical to the previous one until the screen message
+    -- area is cleared, so repeating an action (e.g. <leader>gn with "No hunks") showed
+    -- nothing the second time. Resetting that memory on every keypress fixes it, while
+    -- duplicates within a single action are still skipped. Uses noice internals.
+    vim.on_key(function()
+      require("noice.ui.state").clear("msg_show")
+    end)
+  end,
   opts = {
     lsp = {
       -- Render LSP markdown (hover, signature help) with treesitter via noice
